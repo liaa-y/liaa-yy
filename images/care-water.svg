@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Watering can pouring water into a plant pot</title>
+  <desc id="d">Line drawing of a watering can with three drops falling into a small pot.</desc>
+  <rect width="400" height="320" fill="#F4F7F4"/>
+  <g fill="none" stroke="#4A6C59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 120 H150 V200 H70 Z"/>
+    <path d="M150 130 L215 100 L222 114 L152 148"/>
+    <path d="M70 140 C40 140 34 170 62 176"/>
+    <path d="M95 120 V104 C95 92 125 92 125 104 V120"/>
+    <path d="M225 130 C228 150 232 164 236 176" stroke="#739683"/>
+    <path d="M246 120 C249 142 253 158 257 172" stroke="#739683"/>
+    <path d="M266 134 C268 152 271 164 274 176" stroke="#739683"/>
+    <path d="M240 236 H330 L320 196 H250 Z"/>
+    <path d="M285 196 V178"/>
+    <path d="M285 184 C266 168 254 174 251 182 C266 188 276 190 285 184 Z" fill="#B8C4BB" stroke="none"/>
+  </g>
+</svg>

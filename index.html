@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Green Nook is a small plant shop in Kallio, Helsinki: houseplants for a small flat, honest prices and simple care advice.">
+  <meta name="author" content="Tianze Tang">
+  <meta name="theme-color" content="#4A6C59">
+  <title>Green Nook — plants for a small home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===== Header: logo, ☰ on a phone, the same three links everywhere ===== -->
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <span class="leaf-mark" aria-hidden="true">🌿</span>
+        Green Nook
+      </a>
+
+      <input class="menu-toggle" id="menu-toggle" type="checkbox" aria-label="Open the menu">
+      <label class="menu-btn" for="menu-toggle"><span aria-hidden="true">☰</span></label>
+
+      <nav class="nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="plants.html">Plants</a></li>
+          <li><a href="care.html">Care Guide</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero: the photo comes first, text sits under it ===== -->
+    <section>
+      <img class="hero-img" src="images/hero.jpg"
+           alt="Green leaves of a snake plant filling the frame in the shop window.">
+      <div class="wrap hero-text">
+        <h1>Plants for a small home.</h1>
+        <p>
+          Houseplants from a little shop in Kallio, with one line about light and one about water
+          written next to every price — so the plant survives the trip home.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="plants.html">Browse collection</a>
+          <a class="btn btn-secondary" href="care.html">Read care guides</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Featured plants ===== -->
+    <section class="wrap section">
+      <div class="section-head">
+        <span class="eyebrow">In the shop this week</span>
+        <h2>Three plants that are easy to keep</h2>
+        <p>Each card shows the plant, the name and the price. Light and water are on the Plants page.</p>
+      </div>
+
+      <div class="plants">
+        <article class="plant">
+          <img src="images/monstera.jpg" alt="Large split leaf of a Monstera deliciosa plant.">
+          <div class="plant-body">
+            <h3>Monstera deliciosa</h3>
+            <p>Bright indirect light · water weekly</p>
+            <p class="price">€39</p>
+          </div>
+        </article>
+
+        <article class="plant">
+          <img src="images/sansevieria.jpg" alt="Upright striped leaves of a Sansevieria trifasciata in a white pot.">
+          <div class="plant-body">
+            <h3>Sansevieria trifasciata</h3>
+            <p>Low light · water every 2–3 weeks</p>
+            <p class="price">€24</p>
+          </div>
+        </article>
+
+        <article class="plant">
+          <img src="images/pothos.jpg" alt="Epipremnum aureum with white and green variegated leaves in a terracotta pot.">
+          <div class="plant-body">
+            <h3>Epipremnum aureum</h3>
+            <p>Medium light · water weekly</p>
+            <p class="price">€18</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== New arrivals ===== -->
+    <section class="wrap section">
+      <div class="section-head">
+        <span class="eyebrow">New arrivals</span>
+        <h2>Two more from the bench</h2>
+      </div>
+
+      <div class="arrivals">
+        <figure>
+          <img src="images/echeveria.jpg" alt="Rosettes of Echeveria elegans growing between pale stones.">
+          <figcaption>
+            <strong>Echeveria elegans</strong> — €12. Full sun, water every two weeks.
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="images/haworthia.jpg" alt="Haworthia fasciata in a round pot with white pebbles on the surface.">
+          <figcaption>
+            <strong>Haworthia fasciata</strong> — €14. Bright light, water once a month.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Tip box ===== -->
+    <div class="wrap section">
+      <div class="tip">
+        <strong>Plant tip</strong>
+        Most foliage plants prefer bright indirect light: near a window, out of the direct sun. If the
+        leaves turn pale, the plant is getting too much; if the stems stretch, too little.
+      </div>
+      <p class="hint" style="margin-top:14px;">
+        More of these on the <a href="care.html#light">care guide</a>: light, watering and air.
+      </p>
+    </div>
+
+    <!-- ===== Contact ===== -->
+    <section class="wrap section" id="visit">
+      <div class="contact-block">
+        <div>
+          <div class="section-head">
+            <span class="eyebrow">Come in</span>
+            <h2>Vaasankatu 12, Kallio</h2>
+          </div>
+          <ul class="info-list">
+            <li><strong>Address:</strong> Vaasankatu 12, 00500 Helsinki</li>
+            <li><strong>Mon–Fri:</strong> 10–18</li>
+            <li><strong>Saturday:</strong> 10–16</li>
+            <li><strong>Sunday:</strong> closed</li>
+            <li><strong>E-mail:</strong> <a href="mailto:hello@greennook.example">hello@greennook.example</a></li>
+            <li><strong>Instagram:</strong> <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">@greennook.helsinki</a></li>
+          </ul>
+        </div>
+        <figure>
+          <img src="images/calathea.jpg" alt="Calathea leaves with pale green patterns, photographed in the shop.">
+          <figcaption>Calathea orbifolia, €32 — the plant on the counter this week.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Green Nook</h2>
+        <p>Houseplants and care advice from a small shop in Kallio, Helsinki. The shop, the plants and the prices are invented for a course project.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plants.html">Plants</a></li>
+          <li><a href="care.html">Care Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <ul>
+          <li>Vaasankatu 12, 00500 Helsinki</li>
+          <li>Mon–Fri 10–18 · Sat 10–16</li>
+          <li><a href="mailto:hello@greennook.example">hello@greennook.example</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Green Nook · a student project for DIG001IT1AE-3033</span>
+      <span>HTML + CSS. No JavaScript.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,463 @@
+﻿/* ============================================================
+   Green Nook - stylesheet
+   Author: Tianze Tang
+   Course: Introduction to Digital Services, DIG001IT1AE-3033
+   Built from my own web site plan (Green Nook, Kallio, Helsinki)
+
+   Five colour roles from the plan, one font family in two weights.
+   HTML + CSS only, no JavaScript.
+
+   Contents
+   1.  Colour and type variables
+   2.  Reset
+   3.  Layout
+   4.  Header and menu
+   5.  Home: hero, buttons, plant cards, tip box, contact
+   6.  Plants page: categories, labels
+   7.  Care page: guides and drawings
+   8.  Footer
+   9.  Responsive
+   10. Motion preferences and print
+   ============================================================ */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  --moss: #4A6C59;          /* header, main buttons, footer */
+  --sage: #739683;          /* cards, labels, hover */
+  --pale-sage: #B8C4BB;     /* borders, dividers, small tags */
+  --paper: #F4F7F4;         /* page background */
+  --leaf: #26332C;          /* headings and paragraphs */
+
+  --card: #FFFFFF;
+  --shadow: none;           /* the plan asks for no drop shadows */
+
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  --wrap: 1080px;
+}
+
+/* ---------- 2. Reset ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 17px;                 /* 17 px body, as in the plan */
+  line-height: 1.6;                /* line height 1.6 */
+  color: var(--leaf);
+  background: var(--paper);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--moss); text-underline-offset: 3px; }
+a:hover { color: #35503F; }
+
+h1, h2, h3 {
+  font-weight: 600;                /* Inter Semi Bold is the only heading weight */
+  line-height: 1.2;
+  color: var(--leaf);
+}
+
+h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); }   /* 28 px phone / 40 px desktop */
+h2 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); }
+h3 { font-size: 1.1rem; }
+
+:focus-visible {
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus {
+  left: 14px; top: 12px;
+  z-index: 99;
+  padding: 10px 16px;
+  background: var(--moss);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+/* ---------- 3. Layout ---------- */
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+main { flex: 1 0 auto; }
+
+.section { padding-block: 46px; }
+.section + .section { border-top: 1px solid var(--pale-sage); }
+
+.section-head { max-width: 60ch; margin-bottom: 24px; }
+.section-head h2 { margin-bottom: 8px; }
+.section-head p { color: #4A5A50; }
+
+.eyebrow {
+  display: block;
+  font-size: 13px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.hint { font-size: 15px; color: #4A5A50; }
+.prose p { max-width: 60ch; margin-block: 12px; }
+
+/* ---------- 4. Header ---------- */
+.site-header {
+  background: var(--moss);
+  color: #fff;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding-block: 10px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: .01em;
+}
+
+.leaf-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--moss);
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ☰ for phones: a checkbox and a label, no script */
+.menu-toggle { display: none; }
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;              /* 44 x 44 px, per the accessibility note */
+  border: 1px solid rgba(255,255,255,.6);
+  border-radius: var(--radius-sm);
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  place-items: center;
+  font-size: 20px;
+}
+
+.nav ul {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav a {
+  display: block;
+  padding: 11px 14px;
+  min-height: 44px;
+  border-radius: 999px;
+  color: #EAF0EC;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  transition: background-color .2s, color .2s;
+}
+
+.nav a:hover { background: rgba(255,255,255,.14); color: #fff; }
+
+.nav a[aria-current="page"] {
+  background: #fff;
+  color: var(--moss);
+  font-weight: 600;
+}
+
+/* ---------- 5. Home ---------- */
+.hero { position: relative; }
+
+.hero-img {
+  width: 100%;
+  max-height: 460px;
+  object-fit: cover;
+  animation: fade-in .3s ease-out both;   /* 300 ms fade, opacity only */
+}
+
+.hero-text {
+  padding-block: 32px 8px;
+}
+.hero-text h1,
+.hero-text p { max-width: 44ch; }
+.hero-text h1 { margin-bottom: 12px; }
+.hero-text p { color: #3E4F45; font-size: 17px; }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, color .2s, border-color .2s, transform .12s;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--moss);
+  color: #fff;
+}
+.btn-primary:hover { background: #35503F; color: #fff; }
+
+.btn-secondary {
+  background: #fff;
+  color: var(--moss);
+  border-color: var(--pale-sage);
+}
+.btn-secondary:hover { background: #EAF0EC; color: #35503F; border-color: var(--sage); }
+
+.plants {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.plant {
+  background: var(--card);
+  border: 1px solid #E4EAE5;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: border-color .2s;
+}
+
+.plant:hover,
+.plant:focus-within { border-color: var(--pale-sage); }
+
+.plant img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  animation: fade-in .3s ease-out both;
+}
+
+.plant-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.plant-body h3 { font-size: 1.05rem; }
+.plant-body p { color: #4A5A50; font-size: 15px; }
+
+.price {
+  font-weight: 600;
+  color: var(--moss);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+  margin-top: auto;
+}
+
+.arrivals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.arrivals img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius);
+  animation: fade-in .3s ease-out both;
+}
+
+.tip {
+  background: #EAF0EC;
+  border-left: 4px solid var(--sage);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  max-width: 62ch;
+}
+.tip strong { display: block; margin-bottom: 6px; }
+
+.contact-block {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.info-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.info-list li { color: #3E4F45; }
+.info-list strong { color: var(--leaf); }
+
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- 6. Plants page ---------- */
+.category { margin-bottom: 40px; }
+.category:last-of-type { margin-bottom: 0; }
+
+.labels { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+
+.tag {
+  display: inline-block;
+  font-size: 13px;
+  letter-spacing: .04em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--pale-sage);
+  color: #3E4F45;
+  background: #fff;
+}
+
+.tag-easy { color: #35503F; background: #E7EFE9; border-color: #C9D8CD; }
+.tag-attention { color: #6B4A16; background: #FBF1DE; border-color: #EBD9B6; }
+
+.care-line { font-size: 15px; color: #4A5A50; }
+
+/* ---------- 7. Care page ---------- */
+.guide {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 26px;
+  align-items: start;
+  padding-block: 34px;
+}
+.guide + .guide { border-top: 1px solid var(--pale-sage); }
+
+.guide-art {
+  background: #fff;
+  border: 1px solid #E4EAE5;
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.guide-art img { width: 100%; }
+
+.guide h2 { margin-bottom: 6px; }
+.guide p.summary { color: #3E4F45; margin-bottom: 12px; max-width: 58ch; }
+
+.guide ol { padding-left: 1.25rem; margin: 0; }
+.guide ol li { margin-block: 8px; color: #3E4F45; max-width: 56ch; }
+
+/* ---------- 8. Footer ---------- */
+.site-footer {
+  background: var(--moss);
+  color: #EAF0EC;
+  margin-top: 40px;
+  padding-block: 30px 22px;
+}
+
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
+.site-footer h2 { color: #fff; font-size: 1rem; margin-bottom: 10px; }
+.site-footer p, .site-footer li { font-size: 15px; color: #D8E3DB; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.site-footer a { color: #EAF0EC; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; color: #fff; }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,.25);
+  font-size: 14px;
+  color: #CFDDD3;
+}
+
+/* ---------- 9. Responsive ---------- */
+@media (max-width: 900px) {
+  .plants { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-block,
+  .guide { grid-template-columns: 1fr; }
+  .guide-art { max-width: 260px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 680px) {
+  body { font-size: 17px; }         /* body text stays 17 px on a phone */
+  .plants { grid-template-columns: 1fr; }
+  .arrivals { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+
+  .menu-btn { display: grid; }
+  .nav {
+    position: absolute;
+    left: 12px; right: 12px; top: 70px;
+    background: var(--moss);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: var(--radius);
+    padding: 8px;
+    display: none;
+    z-index: 30;
+  }
+  .menu-toggle:checked ~ .nav { display: block; }
+  .nav ul { flex-direction: column; align-items: stretch; gap: 2px; }
+  .nav a { border-radius: var(--radius-sm); }
+  .site-header { position: relative; }
+
+  .hero-img { max-height: 300px; }
+  .btn { width: 100%; }             /* full-width buttons on a phone */
+  .section { padding-block: 32px; }
+}
+
+/* ---------- 10. Motion preferences and print ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition-duration: .001ms !important; }
+}
+
+@media print {
+  .site-header, .site-footer, .btn-row { display: none; }
+  body { background: #fff; color: #000; }
+  .plant, .guide-art, .tip { border-color: #bbb; }
+}
+
+/* ---------- 11. Figures (added for the new arrivals and the contact photo) ---------- */
+figure { margin: 0; }
+figcaption {
+  font-size: 15px;
+  color: #4A5A50;
+  margin-top: 8px;
+  max-width: 46ch;
+}
+figcaption strong { color: var(--leaf); }

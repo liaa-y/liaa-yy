@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The plants in Green Nook this week, sorted into foliage and succulents, each with light, water, price and an easy or needs-attention label.">
+  <meta name="author" content="Tianze Tang">
+  <meta name="theme-color" content="#4A6C59">
+  <title>Plants — Green Nook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <span class="leaf-mark" aria-hidden="true">🌿</span>
+        Green Nook
+      </a>
+
+      <input class="menu-toggle" id="menu-toggle" type="checkbox" aria-label="Open the menu">
+      <label class="menu-btn" for="menu-toggle"><span aria-hidden="true">☰</span></label>
+
+      <nav class="nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plants.html" aria-current="page">Plants</a></li>
+          <li><a href="care.html">Care Guide</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap section">
+      <div class="section-head">
+        <span class="eyebrow">Collection</span>
+        <h1>In the shop this week</h1>
+        <p>
+          Sorted by plant type. Every card carries the same four things: a photo, one line about
+          light, one line about water, and the price. The label says whether the plant forgives a
+          forgetful week.
+        </p>
+      </div>
+
+      <!-- ===== Category 1 ===== -->
+      <section class="category" id="foliage">
+        <div class="section-head">
+          <h2>Foliage plants</h2>
+          <p>Leaves first: the plants that make a room feel finished. All three tolerate normal flat light.</p>
+        </div>
+
+        <div class="plants">
+          <article class="plant">
+            <img src="images/monstera.jpg" alt="Monstera deliciosa leaf with natural splits, photographed from above.">
+            <div class="plant-body">
+              <h3>Monstera deliciosa</h3>
+              <p class="care-line"><strong>Light:</strong> bright, indirect</p>
+              <p class="care-line"><strong>Water:</strong> weekly, when the top soil is dry</p>
+              <div class="labels">
+                <span class="tag tag-easy">Easy</span>
+                <span class="tag">40–60 cm</span>
+              </div>
+              <p class="price">€39</p>
+            </div>
+          </article>
+
+          <article class="plant">
+            <img src="images/sansevieria.jpg" alt="Sansevieria trifasciata with tall striped leaves in a plain white pot.">
+            <div class="plant-body">
+              <h3>Sansevieria trifasciata</h3>
+              <p class="care-line"><strong>Light:</strong> low light to bright shade</p>
+              <p class="care-line"><strong>Water:</strong> every 2–3 weeks, less in winter</p>
+              <div class="labels">
+                <span class="tag tag-easy">Easy</span>
+                <span class="tag">50–70 cm</span>
+              </div>
+              <p class="price">€24</p>
+            </div>
+          </article>
+
+          <article class="plant">
+            <img src="images/calathea.jpg" alt="Calathea leaves with pale green and purple patterns.">
+            <div class="plant-body">
+              <h3>Calathea orbifolia</h3>
+              <p class="care-line"><strong>Light:</strong> medium, no direct sun</p>
+              <p class="care-line"><strong>Water:</strong> keep the soil lightly moist</p>
+              <div class="labels">
+                <span class="tag tag-attention">Needs attention</span>
+                <span class="tag">30–40 cm</span>
+              </div>
+              <p class="price">€32</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== Category 2 ===== -->
+      <section class="category" id="succulents">
+        <div class="section-head">
+          <h2>Succulents</h2>
+          <p>Small, slow and forgiving. They want the brightest spot in the flat and very little water.</p>
+        </div>
+
+        <div class="plants">
+          <article class="plant">
+            <img src="images/echeveria.jpg" alt="Echeveria elegans rosettes growing between pale stones.">
+            <div class="plant-body">
+              <h3>Echeveria elegans</h3>
+              <p class="care-line"><strong>Light:</strong> full sun, a south window</p>
+              <p class="care-line"><strong>Water:</strong> every two weeks, directly on the soil</p>
+              <div class="labels">
+                <span class="tag tag-easy">Easy</span>
+                <span class="tag">8–12 cm</span>
+              </div>
+              <p class="price">€12</p>
+            </div>
+          </article>
+
+          <article class="plant">
+            <img src="images/haworthia.jpg" alt="Haworthia fasciata in a round pot covered with white pebbles.">
+            <div class="plant-body">
+              <h3>Haworthia fasciata</h3>
+              <p class="care-line"><strong>Light:</strong> bright light, tolerates morning sun</p>
+              <p class="care-line"><strong>Water:</strong> once a month</p>
+              <div class="labels">
+                <span class="tag tag-easy">Easy</span>
+                <span class="tag">10–15 cm</span>
+              </div>
+              <p class="price">€14</p>
+            </div>
+          </article>
+
+          <article class="plant">
+            <img src="images/pothos.jpg" alt="Epipremnum aureum with variegated white and green leaves in a terracotta pot.">
+            <div class="plant-body">
+              <h3>Epipremnum aureum</h3>
+              <p class="care-line"><strong>Light:</strong> medium to bright, indirect</p>
+              <p class="care-line"><strong>Water:</strong> weekly; it also grows in water</p>
+              <div class="labels">
+                <span class="tag tag-easy">Easy</span>
+                <span class="tag">trailing, 60 cm</span>
+              </div>
+              <p class="price">€18</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="tip" style="margin-top:36px;">
+        <strong>Not sure which one?</strong>
+        Tell us the window and the heating in the room and we will point at one plant, not five.
+        The <a href="care.html">care guide</a> explains the three things that go wrong most often.
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <h2>Green Nook</h2>
+        <p>Houseplants and care advice from a small shop in Kallio, Helsinki. The shop, the plants and the prices are invented for a course project.</p>
+      </div>
+      <div>
+        <h2>Pages</h2>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plants.html#foliage">Foliage</a></li>
+          <li><a href="plants.html#succulents">Succulents</a></li>
+          <li><a href="care.html">Care Guide</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Visit</h2>
+        <ul>
+          <li>Vaasankatu 12, 00500 Helsinki</li>
+          <li>Mon–Fri 10–18 · Sat 10–16</li>
+          <li><a href="mailto:hello@greennook.example">hello@greennook.example</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">
+      <span>© 2026 Green Nook · a student project for DIG001IT1AE-3033</span>
+      <span>HTML + CSS. No JavaScript.</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320" role="img" aria-labelledby="t d">
+  <title id="t">Window with sunlight falling on a potted plant</title>
+  <desc id="d">Line drawing of a window, three sun rays coming in and a small plant in a pot on a sill.</desc>
+  <rect width="400" height="320" fill="#F4F7F4"/>
+  <g fill="none" stroke="#4A6C59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="150" y="40" width="150" height="120" rx="4"/>
+    <path d="M225 40 V160 M150 100 H300"/>
+    <path d="M60 60 L110 90 M50 110 L105 122 M70 160 L112 150" stroke="#739683"/>
+    <path d="M170 260 H250 L240 200 H180 Z"/>
+    <path d="M210 200 V170" />
+    <path d="M210 178 C190 158 176 166 172 176 C190 182 202 184 210 178 Z" fill="#B8C4BB" stroke="none"/>
+    <path d="M210 186 C232 168 246 176 250 186 C232 192 220 192 210 186 Z" fill="#B8C4BB" stroke="none"/>
+    <path d="M120 260 H320" stroke="#4A6C59"/>
+  </g>
+</svg>
